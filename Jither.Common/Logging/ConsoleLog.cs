@@ -6,7 +6,7 @@ using System.Text.RegularExpressions;
 namespace Jither.Logging;
 
 [Obsolete("Please move to StyledConsoleLog")]
-public class ConsoleLog : ILog
+public partial class ConsoleLog : ILog
 {
     private readonly ConsoleColor defaultColor;
     private readonly string format;
@@ -19,7 +19,10 @@ public class ConsoleLog : ILog
         ["message"] = 1,
         ["time"] = 2,
     };
-    private static readonly Regex RX_FORMAT_VARIABLE = new(@"\{(?<name>[a-zA-Z0-9]+)(?<mods>[^}]*)\}");
+
+    [GeneratedRegex(@"\{(?<name>[a-zA-Z0-9]+)(?<mods>[^}]*)\}")]
+    private static partial Regex RxFormatVariable();
+    private static readonly Regex RX_FORMAT_VARIABLE = RxFormatVariable();
 
     public ConsoleLog(string format = null)
     {
@@ -41,7 +44,9 @@ public class ConsoleLog : ILog
         });
     }
 
-    private static readonly Regex rxStyle = new(@"<(?<end>/)?(?<style>[a-z]+)(?:#(?<color>[0-9a-f]{6,}))?>");
+    [GeneratedRegex(@"<(?<end>/)?(?<style>[a-z]+)(?:#(?<color>[0-9a-f]{6,}))?>")]
+    private static partial Regex RxStyle();
+    private static readonly Regex rxStyle = RxStyle();
 
     private string HexToAnsiRgb(string hex)
     {
@@ -142,4 +147,5 @@ public class ConsoleLog : ILog
         }
         Console.ForegroundColor = defaultColor;
     }
+
 }

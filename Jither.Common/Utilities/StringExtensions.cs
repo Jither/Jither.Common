@@ -7,10 +7,19 @@ using System.Xml;
 
 namespace Jither.Utilities;
 
-public static class StringExtensions
+public static partial class StringExtensions
 {
-    private static readonly Regex RX_TEMPLATE =               new(@"\{(?<name>\s*[a-zA-Z0-9-]+\s*)(?:,(?<pad>-?\d+))?\}");
-    private static readonly Regex RX_TEMPLATE_DOUBLE_BRACES = new(@"\{\{(?<name>\s*[a-zA-Z0-9-]+\s*)(?:,(?<pad>-?\d+))?\}\}");
+    [GeneratedRegex(@"\{(?<name>\s*[a-zA-Z0-9-]+\s*)(?:,(?<pad>-?\d+))?\}")]
+    private static partial Regex RxTemplate();
+    private static readonly Regex RX_TEMPLATE = RxTemplate();
+
+    [GeneratedRegex(@"\{\{(?<name>\s*[a-zA-Z0-9-]+\s*)(?:,(?<pad>-?\d+))?\}\}")]
+    private static partial Regex RxTemplateDoubleBraces();
+    private static readonly Regex RX_TEMPLATE_DOUBLE_BRACES = RxTemplateDoubleBraces();
+
+    [GeneratedRegex(@"\w\b", RegexOptions.RightToLeft)]
+    private static partial Regex RxWordBoundary();
+    private static readonly Regex RX_WORD_BOUNDARY = RxWordBoundary();
 
     public static IEnumerable<string> Split(this string str, Func<char, bool> predicate)
     {
@@ -40,7 +49,7 @@ public static class StringExtensions
     // TODO: Minus vs. hyphen
     // Ideally, when we're dealing with the "minus-hyphen", we can't always assume that it's a break opportunity.
     // For example, "The temperature is -23 degrees" shouldn't be broken as "The temperature is -\n23 degrees"
-    private static readonly char[] BREAK_OPPORTUNITIES = new[] { ' ', '-' };
+    private static readonly char[] BREAK_OPPORTUNITIES = [' ', '-'];
 
     public static List<string> Wrap(this string str, int width)
     {
@@ -74,8 +83,6 @@ public static class StringExtensions
         }
         return result;
     }
-
-    private static readonly Regex RX_WORD_BOUNDARY = new(@"\w\b", RegexOptions.RightToLeft);
 
     public static string Crop(this string str, int maxLength, string postfix = "", bool cropAtWordEnd = false)
     {

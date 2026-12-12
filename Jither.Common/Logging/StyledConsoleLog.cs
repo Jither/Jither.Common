@@ -141,7 +141,7 @@ public class ConsoleStyle
     }
 }
 
-public class StyledConsoleLog : ILog
+public partial class StyledConsoleLog : ILog
 {
     private readonly ConsoleColor defaultColor;
     private readonly string format;
@@ -155,9 +155,11 @@ public class StyledConsoleLog : ILog
         ["time"] = 2,
     };
 
-    private readonly Dictionary<string, ConsoleStyle> styles = new();
+    private readonly Dictionary<string, ConsoleStyle> styles = [];
 
-    private static readonly Regex RX_FORMAT_VARIABLE = new(@"\{(?<name>[a-zA-Z0-9]+)(?<mods>[^}]*)\}");
+    [GeneratedRegex(@"\{(?<name>[a-zA-Z0-9]+)(?<mods>[^}]*)\}")]
+    private static partial Regex RxFormatVariable();
+    private static readonly Regex RX_FORMAT_VARIABLE = RxFormatVariable();
 
     private readonly TagParser parser = new();
 
@@ -197,7 +199,7 @@ public class StyledConsoleLog : ILog
             int stackIndex = 0;
             return parser.Replace(text, tag =>
             {
-                if (tag.StartsWith("/"))
+                if (tag.StartsWith('/'))
                 {
                     if (stackIndex != 0)
                     {
@@ -220,7 +222,7 @@ public class StyledConsoleLog : ILog
         {
             return parser.Replace(text, tag =>
             {
-                if (tag.StartsWith("/"))
+                if (tag.StartsWith('/'))
                 {
                     if (styleStack.Count != 0)
                     {

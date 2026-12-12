@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.1.32421.90
+# Visual Studio Version 18
+VisualStudioVersion = 18.13.12503.80 stable
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Jither.Common.Tests", "Jither.Common.Tests\Jither.Common.Tests.csproj", "{8EF19B6A-EB99-4619-B368-579958FA3959}"
 EndProject
@@ -10,6 +10,8 @@ EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CommandLineSandbox", "CommandLineSandbox\CommandLineSandbox.csproj", "{F47F9955-8CB3-4280-83E8-37632ACE55E7}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Jither.Avalonia", "Jither.Avalonia\Jither.Avalonia.csproj", "{D59A659C-D5BB-40A9-9EC4-6593B6D9037C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Jither.Setup", "Jither.Setup\Jither.Setup.csproj", "{23F736CC-E220-4CD7-BA77-4B809274D89E}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -33,6 +35,10 @@ Global
 		{D59A659C-D5BB-40A9-9EC4-6593B6D9037C}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{D59A659C-D5BB-40A9-9EC4-6593B6D9037C}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{D59A659C-D5BB-40A9-9EC4-6593B6D9037C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{23F736CC-E220-4CD7-BA77-4B809274D89E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{23F736CC-E220-4CD7-BA77-4B809274D89E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{23F736CC-E220-4CD7-BA77-4B809274D89E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{23F736CC-E220-4CD7-BA77-4B809274D89E}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

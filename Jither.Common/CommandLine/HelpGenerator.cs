@@ -28,9 +28,12 @@ public class HelpSettings
     public IHelpWriter Writer { get; set; } = new DefaultConsoleHelpWriter();
 }
 
-public class HelpGenerator
+public partial class HelpGenerator
 {
-    private static readonly Regex RX_TEMPLATE = new(@"\{(?<name>\s*[a-zA-Z0-9-]+\s*)(?:,(?<pad>-?\d+))?\}");
+    [GeneratedRegex(@"\{(?<name>\s*[a-zA-Z0-9-]+\s*)(?:,(?<pad>-?\d+))?\}")]
+    private static partial Regex RxTemplate();
+    private static readonly Regex RX_TEMPLATE = RxTemplate();
+
     private readonly Dictionary<string, Func<string>> globalProperties;
     private readonly CommandParser parser;
     private readonly string errorMessage;
@@ -235,11 +238,8 @@ public class HelpGenerator
         }
         else
         {
-            var verb = parser.GetVerbByName(verbName);
-            if (verb == null)
-            {
-                throw new ParsingException(ParsingError.UnknownVerb, $"Unknown verb: {verbName}");
-            }
+            var verb = parser.GetVerbByName(verbName) ?? throw new ParsingException(ParsingError.UnknownVerb, $"Unknown verb: {verbName}");
+
             args = verb.GetArgumentDefinitions();
         }
 

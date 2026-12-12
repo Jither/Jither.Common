@@ -5,32 +5,24 @@ using System.Text.RegularExpressions;
 
 namespace Jither.Logging;
 
-public class ProgressSlot
+public sealed record ProgressSlot(int Index, int Position, int Length)
 {
-    public int Index { get; }
-    public int Position { get; }
-    public int Length { get; }
-
-    public ProgressSlot(int index, int position, int length)
-    {
-        Index = index;
-        Position = position;
-        Length = length;
-    }
 }
 
-public class ConsoleProgress : IDisposable
+public partial class ConsoleProgress : IDisposable
 {
     private readonly int positionX;
     private readonly int positionY;
     private readonly bool disabled;
-    private readonly List<ProgressSlot> slots = new();
-    private IList<object> values;
+    private readonly List<ProgressSlot> slots = [];
+    private object[] values;
     private bool disposed;
 
     private static readonly int UPDATE_INTERVAL = 20;
 
-    private static readonly Regex RX_SLOT = new(@"\{(?<index>\d+)\}");
+    [GeneratedRegex(@"\{(?<index>\d+)\}")]
+    private static partial Regex RxSlot();
+    private static readonly Regex RX_SLOT = RxSlot();
 
     private readonly Stopwatch stopwatch;
 

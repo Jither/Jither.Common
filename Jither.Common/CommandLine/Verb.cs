@@ -44,18 +44,12 @@ public class Example<TOptions> : Example where TOptions: class, new()
     }
 }
 
-public abstract class Verb
+public abstract class Verb(string name, string help)
 {
-    public string Name { get; }
-    public string Help { get; }
+    public string Name { get; } = name;
+    public string Help { get; } = help;
 
     public event EventHandler ExecutingHandler;
-
-    protected Verb(string name, string help)
-    {
-        Name = name;
-        Help = help;
-    }
 
     protected void OnExecutingHandler()
     {
@@ -132,9 +126,9 @@ public class Verb<TOptions> : Verb where TOptions : class, new()
         var examplesProvider = typeof(TOptions).GetProperties(BindingFlags.Static | BindingFlags.GetProperty | BindingFlags.Public).SingleOrDefault(m => m.GetCustomAttribute<ExamplesAttribute>() != null);
         if (examplesProvider == null)
         {
-            return Enumerable.Empty<Example>();
+            return [];
         }
-        return examplesProvider.GetValue(null) as IEnumerable<Example> ?? Enumerable.Empty<Example>();
+        return examplesProvider.GetValue(null) as IEnumerable<Example> ?? [];
     }
 
     private string GetNameFromProperty(PropertyInfo prop)
@@ -149,7 +143,7 @@ public class Verb<TOptions> : Verb where TOptions : class, new()
             var positionals = new List<PositionalDefinition>();
             var options = new List<OptionDefinition>();
 
-            CollectArguments(typeof(TOptions), positionals, options, Enumerable.Empty<PropertyInfo>());
+            CollectArguments(typeof(TOptions), positionals, options, []);
 
             argumentDefinitions = new ArgumentDefinitions(positionals.OrderBy(v => v.Position), options.OrderByDescending(o => o.Required));
         }
@@ -162,7 +156,7 @@ public class Verb<TOptions> : Verb where TOptions : class, new()
 
         foreach (var prop in props)
         {
-            var propertyPath = parentPropertyPath.Concat(new[] { prop });
+            var propertyPath = parentPropertyPath.Concat([prop]);
 
             var propType = prop.PropertyType;
             var attrPositional = prop.GetCustomAttribute<PositionalAttribute>();

@@ -6,7 +6,7 @@ using System.Web;
 
 namespace Jither.Logging;
 
-public class StyledHtmlLog : ILog, ILogWithLifetime
+public partial class StyledHtmlLog : ILog, ILogWithLifetime
 {
     private readonly string format;
 
@@ -17,9 +17,11 @@ public class StyledHtmlLog : ILog, ILogWithLifetime
         ["time"] = 2,
     };
 
-    private readonly Dictionary<string, ConsoleStyle> styles = new();
+    private readonly Dictionary<string, ConsoleStyle> styles = [];
 
-    private static readonly Regex RX_FORMAT_VARIABLE = new(@"\{(?<name>[a-zA-Z0-9]+)(?<mods>[^}]*)\}");
+    [GeneratedRegex(@"\{(?<name>[a-zA-Z0-9]+)(?<mods>[^}]*)\}")]
+    private static partial Regex RxFormatVariable();
+    private static readonly Regex RX_FORMAT_VARIABLE = RxFormatVariable();
 
     private readonly TagParser parser = new();
 
@@ -54,7 +56,7 @@ public class StyledHtmlLog : ILog, ILogWithLifetime
     {
         return parser.Replace(text, tag =>
         {
-            if (tag.StartsWith("/"))
+            if (tag.StartsWith('/'))
             {
                 if (styleStack.Count != 0)
                 {
