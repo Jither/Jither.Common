@@ -20,19 +20,8 @@ public enum IssueType
     NonSwitchOptionWithoutArgName
 }
 
-public class Issue
+public sealed record Issue(string VerbName, IssueType Type, string Message)
 {
-    public string VerbName { get; }
-    public IssueType Type { get; }
-    public string Message { get; }
-
-    public Issue(string verbName, IssueType issue, string message)
-    {
-        VerbName = verbName;
-        Type = issue;
-        Message = message;
-    }
-
     public override string ToString()
     {
         if (VerbName != null)
@@ -45,7 +34,7 @@ public class Issue
 
 public class IssueCollection : IEnumerable<Issue>
 {
-    private readonly List<Issue> issues = new();
+    private readonly List<Issue> issues = [];
 
     public void Add(Verb verb, IssueType type, string message)
     {
